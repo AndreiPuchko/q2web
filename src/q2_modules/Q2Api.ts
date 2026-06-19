@@ -38,27 +38,27 @@ export function generateRandomKey() {
 
 export function cloneForm<T extends Q2Form>(q2form: T): T {
     if (!q2form) throw new Error("cloneForm: q2form is undefined");
+    return q2form;
+    // const cloned = cloneDeep(q2form);
 
-    const cloned = cloneDeep(q2form);
+    // Object.setPrototypeOf(cloned, Object.getPrototypeOf(q2form));
 
-    Object.setPrototypeOf(cloned, Object.getPrototypeOf(q2form));
+    // const hookNames = [
+    //     "hookShow",
+    //     "hookSubmit",
+    //     "hookCancel",
+    //     "hookInputChanged",
+    //     "hookFocusChanged",
+    //     "hookClosed",
+    // ];
 
-    const hookNames = [
-        "hookShow",
-        "hookSubmit",
-        "hookCancel",
-        "hookInputChanged",
-        "hookFocusChanged",
-        "hookClosed",
-    ];
+    // for (const hook of hookNames) {
+    //     if (typeof (q2form as any)[hook] === "function") {
+    //         (cloned as any)[hook] = (q2form as any)[hook];
+    //     }
+    // }
 
-    for (const hook of hookNames) {
-        if (typeof (q2form as any)[hook] === "function") {
-            (cloned as any)[hook] = (q2form as any)[hook];
-        }
-    }
-
-    return cloned;
+    // return cloned;
 }
 
 
