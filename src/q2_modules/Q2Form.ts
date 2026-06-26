@@ -170,6 +170,7 @@ export class Q2Form {
     cssText: string;
     restoreGeometry: boolean;
     payload: any;
+    escapeEnabled: boolean;
 
     constructor(menubarpath: string = "", title: string = "", key: string = "", options: Partial<Q2Form> = {}) {
         this.key = key;
@@ -202,6 +203,7 @@ export class Q2Form {
         this.cssText = options.cssText ? options.cssText : "";
         this.restoreGeometry = options.restoreGeometry ? options.restoreGeometry : true;
         this.payload = {};
+        this.escapeEnabled = options.escapeEnabled || false;
         if (key === "") {
             this.key = generateRandomKey();
         }

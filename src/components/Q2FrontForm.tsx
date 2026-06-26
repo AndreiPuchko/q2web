@@ -124,7 +124,7 @@ export class Q2FrontForm extends Component<Q2FrontFormProps, Q2FrontFormState> {
     }
 
     handleKeyDown = (event: any) => {
-        if (event.key === "Escape" && this.props.isTopDialog) {
+        if (event.key === "Escape" && this.props.q2form.escapeEnabled && this.props.isTopDialog) {
             this.handleCancel();
         }
     };
