@@ -1,6 +1,6 @@
 import { Q2Form } from './Q2Form';
 import { Q2App } from './Q2App';
-import cloneDeep from "lodash/cloneDeep";
+// import cloneDeep from "lodash/cloneDeep";
 
 export function showDialog(q2form: Q2Form) {
     Q2App.instance?.showDialog(q2form);
