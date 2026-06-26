@@ -2,7 +2,6 @@ import { } from "./DataList.css"
 import { Component, createRef } from "react";
 import { Q2Form } from "../../q2_modules/Q2Form";
 import { Q2Icon } from "../../q2_modules/Q2Icons"
-import { Q2WidgetProps } from './Widget';
 
 interface Q2DataListState {
   visibleRows: number,
@@ -16,7 +15,7 @@ interface Q2DataListState {
   contextMenu?: { x: number; y: number; }
 }
 
-interface Q2DataListProps extends Q2WidgetProps {
+interface Q2DataListProps {
   q2form: Q2Form;
 }
 
