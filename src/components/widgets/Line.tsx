@@ -351,7 +351,7 @@ export class Q2Line extends Q2Widget<Q2LineProps, Q2LineState> {
     }
 
     focus(){
-        this.inputRef.current.focus()
+        this.inputRef.current?.focus()
     }
 
     getData() {
