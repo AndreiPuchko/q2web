@@ -203,7 +203,7 @@ export class Q2Form {
         this.cssText = options.cssText ? options.cssText : "";
         this.restoreGeometry = options.restoreGeometry ? options.restoreGeometry : true;
         this.payload = {};
-        this.escapeEnabled = options.escapeEnabled || false;
+        this.escapeEnabled = options.escapeEnabled || true;
         if (key === "") {
             this.key = generateRandomKey();
         }
