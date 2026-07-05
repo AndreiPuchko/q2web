@@ -398,9 +398,10 @@ export class Q2Line extends Q2Widget<Q2LineProps, Q2LineState> {
             <div style={{ display: "flex", alignItems: "center" }}>
                 <input
                     type={input_type}
-                    className="Q2Line"
+                    className={`Q2Line ${column?.class}`}
                     style={style}
                     value={value}
+                    disabled={column.disabled}
                     onChange={this.handleChange}
                     onKeyDown={this.handleKeyDown}
                     onBlur={this.focusOut}

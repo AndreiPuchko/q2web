@@ -45,9 +45,14 @@ button:disabled {
   border-radius: 5px;
 }
 
+.Q2Line:disabled, .Q2CheckBox:disabled {
+  background: transparent;
+}
+
 .Q2Line {
   padding: 0.3em;
 }
+
 
 .Q2RadioButton,
 .Q2CheckBox-container {

@@ -18,6 +18,7 @@ export interface Q2AppState {
   userUid: string;
   isLoginDialogOpen: boolean;
   isMobile: boolean;
+  loading: boolean;
 }
 
 export class Q2App<P extends Q2AppProps, S extends Q2AppState> extends Component<P, S> {
@@ -35,6 +36,7 @@ export class Q2App<P extends Q2AppProps, S extends Q2AppState> extends Component
       userUid: "",
       isLoginDialogOpen: false,
       isMobile: window.innerWidth < 600,
+      loading: true
     } as unknown as Readonly<S>;
   }
 

@@ -72,6 +72,7 @@ export class Q2CheckBox extends Q2Widget<Q2CheckBoxProps, Q2CheckBoxState> {
                     key={this.id}
                     id={this.id}
                     className="Q2CheckBox"
+                    disabled={column.disabled}
                     onChange={this.handleChange}
                     checked={this.state.value}
                 />
