@@ -405,7 +405,7 @@ export class Q2FrontForm extends Component<Q2FrontFormProps, Q2FrontFormState> {
                             column: new Q2Control(
                                 "ok",
                                 okButtonText,
-                                { valid: this.handleSubmit }
+                                { valid: this.handleSubmit, class: "OkButton" }
                             )
                         }}
                         />}
@@ -413,7 +413,7 @@ export class Q2FrontForm extends Component<Q2FrontFormProps, Q2FrontFormState> {
                             column: new Q2Control(
                                 "cancel",
                                 cancelButtonText,
-                                { valid: this.handleCancel })
+                                { valid: this.handleCancel, class: "CancelButton" })
                         }}
                         />}
                     </div>
