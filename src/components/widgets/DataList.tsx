@@ -520,7 +520,9 @@ export class Q2DataList extends Component<Q2DataListProps, Q2DataListState> {
     }
     else {
       return (
-        <div className={`Q2DataList ${this.props.q2form.class}`}>
+        <div className={`Q2DataList ${this.props.q2form.class}`}
+          style={{ overflowY: "auto" }}
+        >
           {this.renderActions()}
           {q2form.dataGridParams.showHeaders && this.renderHeader()}
           <div
