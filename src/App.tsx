@@ -39,12 +39,11 @@ function App() {
       { readonly: false, data: "q2-web (React)", control: "text" });
     return form
   }
-  const fileMenuDialog = new Q2Form("File|Dialog", "Settings", "dialog",
+  const fileMenuDialog = new Q2Form("File|Dialog", "Settings", "autorun",
     {
       menutoolbar: true,
       // hasMaxButton: false,
       hasOkButton: true,
-      key: "auto run",
       // frameless: true,
       // resizeable: false,
       // moveable: false,
@@ -65,7 +64,7 @@ function App() {
 
 
   const factoryDataList = (): Q2Form => {
-    const datalistForm = new Q2Form("Data|List", "DataList", "autorun");
+    const datalistForm = new Q2Form("Data|List", "DataList", "aut orun");
     datalistForm.add_control("c1", "Header1");
     datalistForm.add_control("c2", "Header2");
     datalistForm.dataGridParams.loader = async () => {
@@ -124,6 +123,18 @@ function App() {
         }
       }
     });
+
+  fileMenuDialog.add_control("test4", "test button4",
+    {
+      control: "button",
+      valid: async () => {
+        Q2App.instance?.showSpinner("Loading...");
+        setTimeout(()=> {
+          Q2App.instance?.closeSpinner()
+        }, 300000);
+      }
+    });
+
 
   fileMenuDialog.add_control("color", "Color", { control: "color" })
 

@@ -115,3 +115,56 @@ th {
 .Q2TabWidget input[type="radio"]:checked+label {
   background-color: LightSkyBlue;
 }
+
+.spinnerForm .close-button{
+  display: none;
+  border-radius: 50%;
+}
+
+.spinnerForm {
+  border-radius: 1cap;
+}
+
+.spinnerBody {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 100%;
+    width: 100%;
+    min-height: 240px;
+    font-size: 1rem;
+    color: #111827;
+}
+
+.spinnerBody {
+    --color-1: black;
+    color: var(--color-1);
+}
+
+.dark .spinnerBody {
+    --color-1: #fff;
+}
+
+.spinnerSpinner {
+    --size: 1px;
+    width: calc(48 * var(--size));
+    height: calc(48 * var(--size));
+    border: calc(5 * var(--size)) solid var(--color-1);
+    border-bottom-color: transparent;
+    border-radius: 50%;
+    display: inline-block;
+    box-sizing: border-box;
+    animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}

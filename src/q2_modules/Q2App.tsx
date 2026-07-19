@@ -24,6 +24,7 @@ export interface Q2AppState {
 export class Q2App<P extends Q2AppProps, S extends Q2AppState> extends Component<P, S> {
   static instance: Q2App<any, any> | null = null;
   static apiUrl: string = "";
+  spinnerForm: Q2Form | null = null;
 
   constructor(props: Q2AppProps) {
     super(props as P);
@@ -245,6 +246,48 @@ export class Q2App<P extends Q2AppProps, S extends Q2AppState> extends Component
     link.href = _icon;
   };
 
+  async showSpinner(msg: string) {
+
+    const Spinner = function _Spinner({ msg }: { msg: string }) {
+      return (
+        <div className="spinnerBody q2-scroll">
+          <div className="spinnerSpinner"></div>
+          <div>{msg}</div>
+        </div >)
+    }
+
+    this.closeSpinner();
+    const spinnerForm = new Q2Form("", "Wait", "msgbox", {
+      hasMaxButton: false,
+      hasOkButton: false,
+      width: "65%",
+      height: "45%",
+      moveable: false,
+      resizeable: false,
+      top: this.state.isMobile ? "25%" : "10%",
+      restoreGeometry: false,
+      class: "spinnerForm"
+    });
+
+    spinnerForm.add_control("/v");
+    spinnerForm.add_control("spinner", "", {
+      control: "widget",
+      data: {
+        widget: Spinner,
+        props: { msg }
+      }
+
+    });
+    this.spinnerForm = spinnerForm;
+    this.spinnerForm.showDialog();
+  }
+
+  closeSpinner() {
+    if (this.spinnerForm) {
+      this.spinnerForm.closeDialog()
+      this.spinnerForm = null
+    }
+  }
 
 
   // Overloads
