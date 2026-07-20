@@ -131,7 +131,7 @@ function App() {
         Q2App.instance?.showSpinner("Loading...");
         setTimeout(()=> {
           Q2App.instance?.closeSpinner()
-        }, 300000);
+        }, 3000);
       }
     });
 
@@ -169,7 +169,6 @@ function App() {
   fileMenu.push(fileMenuDialog)
   fileMenu.push(messageBox)
   fileMenu.push(factoryDataList)
-
   return <Q2App q2forms={fileMenu} />;
 }
 

@@ -1,6 +1,7 @@
 import { Component } from 'react';
 import MainMenu from '../components/MainMenu';
 import Dialog from '../components/Dialog';
+import LoadingOverlay from '../components/LoadingOverlay';
 import Cookies from "js-cookie";
 import { Q2Form } from "../q2_modules/Q2Form";
 import './Q2App.css';
@@ -19,6 +20,7 @@ export interface Q2AppState {
   isLoginDialogOpen: boolean;
   isMobile: boolean;
   loading: boolean;
+  loadingMessage: string;
 }
 
 export class Q2App<P extends Q2AppProps, S extends Q2AppState> extends Component<P, S> {
@@ -37,7 +39,8 @@ export class Q2App<P extends Q2AppProps, S extends Q2AppState> extends Component
       userUid: "",
       isLoginDialogOpen: false,
       isMobile: window.innerWidth < 600,
-      loading: true
+      loading: true,
+      loadingMessage: "Loading..."
     } as unknown as Readonly<S>;
   }
 
@@ -247,46 +250,11 @@ export class Q2App<P extends Q2AppProps, S extends Q2AppState> extends Component
   };
 
   async showSpinner(msg: string) {
-
-    const Spinner = function _Spinner({ msg }: { msg: string }) {
-      return (
-        <div className="spinnerBody q2-scroll">
-          <div className="spinnerSpinner"></div>
-          <div>{msg}</div>
-        </div >)
-    }
-
-    this.closeSpinner();
-    const spinnerForm = new Q2Form("", "Wait", "msgbox", {
-      hasMaxButton: false,
-      hasOkButton: false,
-      width: "65%",
-      height: "45%",
-      moveable: false,
-      resizeable: false,
-      top: this.state.isMobile ? "25%" : "10%",
-      restoreGeometry: false,
-      class: "spinnerForm"
-    });
-
-    spinnerForm.add_control("/v");
-    spinnerForm.add_control("spinner", "", {
-      control: "widget",
-      data: {
-        widget: Spinner,
-        props: { msg }
-      }
-
-    });
-    this.spinnerForm = spinnerForm;
-    this.spinnerForm.showDialog();
+    this.setState({ loading: true, loadingMessage: msg })
   }
 
   closeSpinner() {
-    if (this.spinnerForm) {
-      this.spinnerForm.closeDialog()
-      this.spinnerForm = null
-    }
+    this.setState({ loading: false })
   }
 
 
@@ -421,6 +389,10 @@ export class Q2App<P extends Q2AppProps, S extends Q2AppState> extends Component
             dialogIndex={key}
           />
         ))}
+        <LoadingOverlay
+          visible={this.state.loading}
+          text={this.state.loadingMessage}
+        />
       </>
     );
   }
