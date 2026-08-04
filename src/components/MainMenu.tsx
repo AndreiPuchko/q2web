@@ -9,6 +9,7 @@ import './MainMenu.css';
 interface MainMenuProps {
     q2forms: Array<Q2Form>;
     isLoggedIn: boolean;
+    mainMenuMiddleArea: () => React.ReactNode;
 }
 
 interface MainMenuState {
@@ -196,11 +197,13 @@ export class MainMenu extends React.Component<MainMenuProps, MainMenuState> {
                         );
                     })}
                 </div>
-                <div className='spacer1'></div>
+                <div className='spacer1 mainMenuSpacer1'></div>
                 <div className='toolButtons'>
                     {this.renderToolButtons()}
                 </div>
-                <div className='spacer9'></div>
+                <div className='spacer1 mainMenuSpacer2'></div>
+                {this.props.mainMenuMiddleArea()}
+                <div className='spacer9 mainMenuSpacer3'></div>
                 {customMainMenu ? customMainMenu : null}
                 {GetQ2AppInstance()?.state.userName &&
                     <span className="MainMenuIcon MainMenuUserName"

@@ -373,13 +373,21 @@ export class Q2App<P extends Q2AppProps, S extends Q2AppState> extends Component
     }
   };
 
+  renderMainMenuMiddleArea =() => {
+    return null
+  }
+
   hookMainMenuWidget = (): any => null;
 
   render() {
     const dialogKeys = Object.keys(this.state.dialogs);
     return (
       <>
-        <MainMenu q2forms={this.props.q2forms} isLoggedIn={this.state.isLoggedIn} />
+        <MainMenu
+          q2forms={this.props.q2forms}
+          isLoggedIn={this.state.isLoggedIn}
+          mainMenuMiddleArea={this.renderMainMenuMiddleArea}
+        />
         {dialogKeys.map((key, index) => (
           <Dialog
             key={key}
