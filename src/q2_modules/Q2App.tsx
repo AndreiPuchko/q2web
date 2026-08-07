@@ -57,6 +57,7 @@ export class Q2App<P extends Q2AppProps, S extends Q2AppState> extends Component
     this.setUser().then(() => this.showHome());
     window.addEventListener("popstate", this.handleBackButton);
     this.setPageIcon("");
+    this.setState({ loading: false });
   }
 
   componentWillUnmount() {
@@ -373,8 +374,13 @@ export class Q2App<P extends Q2AppProps, S extends Q2AppState> extends Component
     }
   };
 
-  renderMainMenuMiddleArea =() => {
+  renderMainMenuMiddleArea = () => {
     return null
+  }
+
+  renderFooter = () => {
+    // return <>default footer</>
+    return null;
   }
 
   hookMainMenuWidget = (): any => null;
@@ -397,6 +403,9 @@ export class Q2App<P extends Q2AppProps, S extends Q2AppState> extends Component
             dialogIndex={key}
           />
         ))}
+        <div className='Footer'>
+          {this.renderFooter()}
+        </div>
         <LoadingOverlay
           visible={this.state.loading}
           text={this.state.loadingMessage}

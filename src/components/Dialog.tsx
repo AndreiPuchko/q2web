@@ -159,21 +159,20 @@ class Dialog extends React.Component<DialogProps, DialogState> {
 
     const title = this.props.q2form.title.replace(/\[.*?\]/g, '');
     const menuBarHeight = document.querySelector('.MainMenuBar')?.clientHeight || 0;
+    const footerHeight = document.querySelector('.Footer')?.clientHeight || 0;
 
     if (dialog.parentElement) {
       dialog.parentElement.style.inset = `${menuBarHeight}px 0 0`;
-      // dialog.parentElement.style.background = "var(--workspace-bg)";
     }
     const dialogState = this.props.q2form.restoreGeometry ? Cookies.get(`dialogState_${title}`) : "";
-      
 
 
     const { resizeable, moveable, width, height, left, top } = this.props.q2form;
     const saved = dialogState ? JSON.parse(dialogState) : {};
 
     if (resizeable) {
-      if (!saved.height) saved.height = this.props.q2form.height? this.props.q2form.height : "30%"
-      if (!saved.width) saved.width = this.props.q2form.width ? this.props.q2form.width :  "60%"
+      if (!saved.height) saved.height = this.props.q2form.height ? this.props.q2form.height : "30%"
+      if (!saved.width) saved.width = this.props.q2form.width ? this.props.q2form.width : "60%"
     }
 
     const finalWidth = resizeable && saved.width ? saved.width : String(width);
@@ -181,7 +180,6 @@ class Dialog extends React.Component<DialogProps, DialogState> {
 
     if (!resizeable && finalHeight.includes("%")) {
       finalHeight = `calc(${finalHeight} - 1px)`
-      // finalHeight = `${window.innerHeight - menuBarHeight}px`
     }
     dialog.style.width = finalWidth;
     dialog.style.height = finalHeight;
@@ -197,7 +195,7 @@ class Dialog extends React.Component<DialogProps, DialogState> {
       else dialog.style.top = "0px";
     } else {
       // dialog.style.left = left ? String(left) : `${(window.innerWidth - dialog.offsetWidth) / 2}px`;
-      dialog.style.top = top != "" ? String(top) : `${(window.innerHeight - menuBarHeight - dialog.offsetHeight) / 2}px`;
+      dialog.style.top = top != "" ? String(top) : `${(window.innerHeight - menuBarHeight - footerHeight - dialog.offsetHeight) / 2}px`;
     }
     this.normalizePosition();
   };
@@ -431,7 +429,9 @@ class Dialog extends React.Component<DialogProps, DialogState> {
       dialog.style.top = "0px";
       dialog.style.width = dialog.parentElement?.offsetWidth + "px";
       const menuBarHeight = document.querySelector('.MainMenuBar')?.clientHeight || 0;
-      dialog.style.height = (window.innerHeight - menuBarHeight) + "px";
+      const footerHeight = document.querySelector('.Footer')?.clientHeight || 0;
+
+      dialog.style.height = (window.innerHeight - menuBarHeight - footerHeight) + "px";
       this.setState({ isMaximized: true }, this.dialogHandleMouseUp);
     } else {
       if (this.prevStateRef) {

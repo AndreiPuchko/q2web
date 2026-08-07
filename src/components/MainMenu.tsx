@@ -9,7 +9,7 @@ import './MainMenu.css';
 interface MainMenuProps {
     q2forms: Array<Q2Form>;
     isLoggedIn: boolean;
-    mainMenuMiddleArea: () => React.ReactNode;
+    mainMenuMiddleArea: () => React.ReactNode | null;
 }
 
 interface MainMenuState {
