@@ -179,7 +179,8 @@ class Dialog extends React.Component<DialogProps, DialogState> {
     let finalHeight = resizeable && saved.height ? saved.height : String(height);
 
     if (!resizeable && finalHeight.includes("%")) {
-      finalHeight = `calc(${finalHeight} - 1px)`
+      const fullHeightDelta = this.props.q2form.height === "100%" ? `${footerHeight}px` : "0px"
+      finalHeight = `calc(${finalHeight} - 1px - ${fullHeightDelta})`
     }
     dialog.style.width = finalWidth;
     dialog.style.height = finalHeight;
