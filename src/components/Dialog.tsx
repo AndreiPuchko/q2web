@@ -159,7 +159,8 @@ class Dialog extends React.Component<DialogProps, DialogState> {
 
     const title = this.props.q2form.title.replace(/\[.*?\]/g, '');
     const menuBarHeight = document.querySelector('.MainMenuBar')?.clientHeight || 0;
-    const footerHeight = (document.querySelector('.Footer')?.clientHeight-2) || 0;
+    const footerEl = document.querySelector('.Footer') as HTMLElement | null;
+    const footerHeight = footerEl ? Math.max(0, footerEl.clientHeight - 2) : 0;
 
     if (dialog.parentElement) {
       dialog.parentElement.style.inset = `${menuBarHeight}px 0 -2px 1px`;
