@@ -159,10 +159,10 @@ class Dialog extends React.Component<DialogProps, DialogState> {
 
     const title = this.props.q2form.title.replace(/\[.*?\]/g, '');
     const menuBarHeight = document.querySelector('.MainMenuBar')?.clientHeight || 0;
-    const footerHeight = document.querySelector('.Footer')?.clientHeight || 0;
+    const footerHeight = (document.querySelector('.Footer')?.clientHeight-2) || 0;
 
     if (dialog.parentElement) {
-      dialog.parentElement.style.inset = `${menuBarHeight}px 0 0`;
+      dialog.parentElement.style.inset = `${menuBarHeight}px 0 -2px 1px`;
     }
     const dialogState = this.props.q2form.restoreGeometry ? Cookies.get(`dialogState_${title}`) : "";
 

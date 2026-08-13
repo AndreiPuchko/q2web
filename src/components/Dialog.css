@@ -34,11 +34,12 @@
 }
 
 .dialog-container {
-  border-radius: var(--dialog-radius);
+  /* border-radius: var(--dialog-radius); */
   position: absolute;
   border: 1px solid var(--dialog-border);
+  box-sizing: border-box;
   background-color: var(--dialog-bg);
-  box-shadow: var(--dialog-shadow);
+  /* box-shadow: var(--dialog-shadow); */
   min-height: 100px;
   min-width: 100px;
 }
@@ -75,8 +76,8 @@
 .dialog-header {
   padding: 0px 10px;
   background-color: var(--dialog-header-bg);
-  border-top-left-radius: var(--dialog-radius);
-  border-top-right-radius: var(--dialog-radius);
+  /* border-top-left-radius: var(--dialog-radius);
+  border-top-right-radius: var(--dialog-radius); */
   color: var(--title-color);
   height: 2em;
   user-select: none;

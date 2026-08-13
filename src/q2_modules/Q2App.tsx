@@ -1,4 +1,4 @@
-import { Component } from 'react';
+import { Component, JSX } from 'react';
 import MainMenu from '../components/MainMenu';
 import Dialog from '../components/Dialog';
 import LoadingOverlay from '../components/LoadingOverlay';
@@ -374,11 +374,11 @@ export class Q2App<P extends Q2AppProps, S extends Q2AppState> extends Component
     }
   };
 
-  renderMainMenuMiddleArea = () => {
+  renderMainMenuMiddleArea = (): null | JSX.Element => {
     return null
   }
 
-  renderFooter = () => {
+  renderFooter = (): null | JSX.Element => {
     // return <>default footer</>
     return null;
   }
