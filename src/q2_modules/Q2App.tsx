@@ -282,6 +282,7 @@ export class Q2App<P extends Q2AppProps, S extends Q2AppState> extends Component
       height: "45%",
       top: Q2App.instance.state.isMobile ? "25%" : "10%",
       restoreGeometry: false,
+      class: "Q2MsgBox",
     });
 
     msgBox.add_control("/v");

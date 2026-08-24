@@ -24,7 +24,9 @@ export class Q2Text extends Q2Widget<Q2TextProps, Q2TextState> {
         const { column } = this.props;
         const readOnly = !!column.readonly;
         const style: React.CSSProperties = {
-            width: '98%',
+            width: '96%',
+            margin: "2%",
+            boxSizing: "border-box",
         };
 
         return (
