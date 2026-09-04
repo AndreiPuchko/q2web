@@ -250,7 +250,8 @@ export class Q2App<P extends Q2AppProps, S extends Q2AppState> extends Component
     link.href = _icon;
   };
 
-  async showSpinner(msg: string) {
+  async showSpinner(msg: string = "") {
+    if (msg === "") msg="Loading..."
     this.setState({ loading: true, loadingMessage: msg })
   }
 
