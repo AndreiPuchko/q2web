@@ -3,12 +3,12 @@ import MainMenu from '../components/MainMenu';
 import Dialog from '../components/Dialog';
 import LoadingOverlay from '../components/LoadingOverlay';
 import Cookies from "js-cookie";
-import { Q2Form } from "../q2_modules/Q2Form";
+import { Q2Form, Q2FormInput } from "../q2_modules/Q2Form";
 import './Q2App.css';
 import { apiRequest, cloneForm, resolveForm } from "./Q2Api"
 
 export interface Q2AppProps {
-  q2forms: Array<Q2Form>;
+  q2forms: Array<Q2FormInput>;
 }
 
 export interface Q2AppState {
@@ -251,7 +251,7 @@ export class Q2App<P extends Q2AppProps, S extends Q2AppState> extends Component
   };
 
   async showSpinner(msg: string = "") {
-    if (msg === "") msg="Loading..."
+    if (msg === "") msg = "Loading..."
     this.setState({ loading: true, loadingMessage: msg })
   }
 
@@ -312,7 +312,7 @@ export class Q2App<P extends Q2AppProps, S extends Q2AppState> extends Component
     return msgBox;
   };
 
-  showDialog = async (q2form: Q2Form | (() => Q2Form)) => {
+  showDialog = async (q2form: Q2FormInput) => {
     const key = `dlg_${Math.random().toString(36).substring(2, 9)}`;
     q2form = resolveForm(q2form);
     history.pushState({ key }, "", window.location.href);

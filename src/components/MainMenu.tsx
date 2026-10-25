@@ -1,5 +1,5 @@
 import React from 'react';
-import { Q2Form } from "../q2_modules/Q2Form";
+import { Q2Form, Q2FormInput } from "../q2_modules/Q2Form";
 import { showDialog, resolveForm } from '../q2_modules/Q2Api';
 import { GetQ2AppInstance } from "../q2_modules/Q2Api"
 import { House, ArrowBigLeft, Moon, Sun, LogIn, LogOut } from "lucide-react";
@@ -7,7 +7,7 @@ import { House, ArrowBigLeft, Moon, Sun, LogIn, LogOut } from "lucide-react";
 import './MainMenu.css';
 
 interface MainMenuProps {
-    q2forms: Array<Q2Form>;
+    q2forms: Array<Q2FormInput>;
     isLoggedIn: boolean;
     mainMenuMiddleArea: () => React.ReactNode | null;
 }
@@ -43,12 +43,11 @@ export class MainMenu extends React.Component<MainMenuProps, MainMenuState> {
         }
     };
 
-    buildMenuStructure(forms: any[]): any {
+    buildMenuStructure(forms: Q2Form[]): any {
         const structure: any = {};
         let uid = 0;
 
-        forms.forEach((input) => {
-            const form = resolveForm(input);
+        forms.forEach((form) => {
             if (!form.menubarpath) return;
 
             const path = form.menubarpath.split('|');
@@ -109,8 +108,8 @@ export class MainMenu extends React.Component<MainMenuProps, MainMenuState> {
         });
     };
 
-    renderToolButtons = () => {
-        return this.props.q2forms.map((form) => {
+    renderToolButtons = (forms: Q2Form[]) => {
+        return forms.map((form) => {
             const menutoolbar = form.menutoolbar;
             if (menutoolbar === 1 || menutoolbar === true) {
                 const pathParts = form.menubarpath.split('|');
@@ -138,7 +137,8 @@ export class MainMenu extends React.Component<MainMenuProps, MainMenuState> {
 
     render() {
         const { visibleDropdown, activated } = this.state;
-        const menuStructure = this.buildMenuStructure(this.props.q2forms);
+        const q2forms = this.props.q2forms.map(resolveForm);
+        const menuStructure = this.buildMenuStructure(q2forms);
         const {
             // userName,
             // guestName,
@@ -199,7 +199,7 @@ export class MainMenu extends React.Component<MainMenuProps, MainMenuState> {
                 </div>
                 <div className='spacer1 mainMenuSpacer1'></div>
                 <div className='toolButtons'>
-                    {this.renderToolButtons()}
+                    {this.renderToolButtons(q2forms)}
                 </div>
                 <div className='spacer1 mainMenuSpacer2'></div>
                 {this.props.mainMenuMiddleArea()}

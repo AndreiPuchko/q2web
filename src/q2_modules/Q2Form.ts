@@ -342,3 +342,5 @@ export class Q2Form {
         // }
     }
 }
+
+export type Q2FormInput = Q2Form | (() => Q2Form);

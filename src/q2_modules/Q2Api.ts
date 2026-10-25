@@ -1,8 +1,8 @@
-import { Q2Form } from './Q2Form';
+import { Q2Form, Q2FormInput } from './Q2Form';
 import { Q2App } from './Q2App';
 // import cloneDeep from "lodash/cloneDeep";
 
-export function showDialog(q2form: Q2Form) {
+export function showDialog(q2form: Q2FormInput) {
     Q2App.instance?.showDialog(q2form);
 
 }
@@ -115,7 +115,7 @@ export function waitForClose(elementId: string): Promise<void> {
     });
 }
 
-export function resolveForm(input: any): Q2Form {
+export function resolveForm(input: Q2FormInput): Q2Form {
     return typeof input === "function"
         ? input()   // пробный инстанс
         : input;
