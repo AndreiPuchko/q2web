@@ -49,7 +49,7 @@ export class Q2Combo extends Q2Widget<Q2ComboProps, Q2ComboState> {
 
     filterValues = (input: string) => {
         const { skipFiltering } = this.state;
-        if (skipFiltering) 
+        if (skipFiltering)
             return this.values
         return this.values.filter((v) =>
             v.toLowerCase().includes(input.toLowerCase())
@@ -103,6 +103,7 @@ export class Q2Combo extends Q2Widget<Q2ComboProps, Q2ComboState> {
     handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const value = e.target.value;
         const filtered = this.filterValues(value);
+        // console.log(this.values)
         this.setState({
             value,
             filtered,
@@ -122,6 +123,10 @@ export class Q2Combo extends Q2Widget<Q2ComboProps, Q2ComboState> {
             filtered: this.filterValues(value),
         }, () => {
             this.changed(value)
+            if (typeof this.props.column.valid === "function") {
+                this.props.column.valid(this.props.form);
+            }
+
         });
     };
 
@@ -179,10 +184,11 @@ export class Q2Combo extends Q2Widget<Q2ComboProps, Q2ComboState> {
 
     toggleDropdown = () => {
         const { showList, value } = this.state;
+        const filterOff = !showList;
         this.setState({
-            skipFiltering: true,
-            showList: !showList,
-            filtered: this.filterValues(value),
+            skipFiltering: filterOff,
+            showList: filterOff,
+            filtered: filterOff ? this.values : this.filterValues(value),
         }, () => this.updateDropdownPosition());
         this.inputRef.current?.focus();
     };
@@ -220,7 +226,7 @@ export class Q2Combo extends Q2Widget<Q2ComboProps, Q2ComboState> {
                 >
                     ▼
                 </button>
-                {showList && filtered.length > 0 && (
+                { showList && filtered.length > 0 && (
                     <ul
                         ref={this.dropdownRef}
                         className="combo-list"
