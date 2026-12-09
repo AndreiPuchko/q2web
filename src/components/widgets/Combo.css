@@ -12,6 +12,17 @@
     background: transparent;
 }
 
-.Q2Combo .Clear  {
+.Q2Combo-item {
+    padding: 4px 8px;
+    cursor: pointer;
+    background: white;
+}
+
+.Q2Combo-item.selected, .Q2Combo-item:hover {
+    background: rgb(188, 212, 255);
+}
+
+
+.Q2Combo .Clear {
     color: red;
 }

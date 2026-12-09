@@ -10,6 +10,7 @@ interface Q2ComboState {
     value: string;
     showList: boolean;
     filtered: string[];
+    skipFiltering: boolean;
     highlightedIndex: number;
     dropdownAbove: boolean;
     dropdownMaxHeight: number;
@@ -28,6 +29,7 @@ export class Q2Combo extends Q2Widget<Q2ComboProps, Q2ComboState> {
             value: this.props.column.data,
             showList: false,
             filtered: this.values,
+            skipFiltering: false,
             highlightedIndex: -1,
             dropdownAbove: true,
             dropdownMaxHeight: -1,
@@ -46,6 +48,9 @@ export class Q2Combo extends Q2Widget<Q2ComboProps, Q2ComboState> {
     }
 
     filterValues = (input: string) => {
+        const { skipFiltering } = this.state;
+        if (skipFiltering) 
+            return this.values
         return this.values.filter((v) =>
             v.toLowerCase().includes(input.toLowerCase())
         );
@@ -102,6 +107,7 @@ export class Q2Combo extends Q2Widget<Q2ComboProps, Q2ComboState> {
             value,
             filtered,
             showList: true,
+            skipFiltering: false,
             highlightedIndex: -1,
         }, () => {
             this.changed(value)
@@ -174,6 +180,7 @@ export class Q2Combo extends Q2Widget<Q2ComboProps, Q2ComboState> {
     toggleDropdown = () => {
         const { showList, value } = this.state;
         this.setState({
+            skipFiltering: true,
             showList: !showList,
             filtered: this.filterValues(value),
         }, () => this.updateDropdownPosition());
@@ -234,13 +241,11 @@ export class Q2Combo extends Q2Widget<Q2ComboProps, Q2ComboState> {
                         }}
                     >
                         {filtered.map((item: string, idx: number) => (
-                            <li
+                            <li className={`Q2Combo-item ${idx === highlightedIndex ? ' selected' : ''}`}
                                 key={idx}
                                 onMouseDown={() => this.handleItemClick(item)}
                                 style={{
-                                    padding: '4px 8px',
-                                    cursor: 'pointer',
-                                    backgroundColor: idx === highlightedIndex ? '#eee' : 'white',
+                                    // backgroundColor: idx === highlightedIndex ? '#eee' : 'white',
                                 }}
                             >
                                 {item}
