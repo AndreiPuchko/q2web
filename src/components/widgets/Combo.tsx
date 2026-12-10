@@ -85,18 +85,18 @@ export class Q2Combo extends Q2Widget<Q2ComboProps, Q2ComboState> {
         const top = dropdownAbove ? undefined : rect.bottom;
         const bottom = dropdownAbove ? viewportHeight - rect.top : undefined;
 
-        Object.assign(dropdown.style, {
-            position: 'fixed', // position relative to viewport
-            top: top !== undefined ? `${top}px` : 'auto',
-            bottom: bottom !== undefined ? `${bottom}px` : 'auto',
-            left: `${left}px`,
-            width: `${width}px`,
-            maxHeight: `${dropdownMaxHeight}px`,
-            overflowY: 'auto',
-            zIndex: 1000,
+        this.setState({ dropdownAbove, dropdownMaxHeight }, () => {
+            Object.assign(dropdown.style, {
+                position: 'fixed', // position relative to viewport
+                top: top !== undefined ? `${top}px` : 'auto',
+                bottom: bottom !== undefined ? `${bottom}px` : 'auto',
+                left: `${left}px`,
+                width: `${width}px`,
+                maxHeight: `${dropdownMaxHeight}px`,
+                overflowY: 'auto',
+                zIndex: 1000,
+            });
         });
-
-        this.setState({ dropdownAbove, dropdownMaxHeight });
     };
 
 
@@ -226,7 +226,7 @@ export class Q2Combo extends Q2Widget<Q2ComboProps, Q2ComboState> {
                 >
                     ▼
                 </button>
-                { showList && filtered.length > 0 && (
+                {showList && filtered.length > 0 && (
                     <ul
                         ref={this.dropdownRef}
                         className="combo-list"
